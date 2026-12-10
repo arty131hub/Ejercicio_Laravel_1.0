@@ -5,14 +5,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return response()->json([
-        'api' => 'Supermercado',
-        'endpoints' => [
-            'nivel1' => '/nivel1/productos',
-            'nivel2' => '/nivel2/productos',
-            'nivel3' => '/nivel3/productos',
-        ],
-    ]);
+    return view('welcome');
 });
 
 Route::prefix('nivel1/productos')->group(function () {
@@ -100,7 +93,7 @@ Route::prefix('nivel2/productos')->group(function () {
 
 Route::get('/nivel2/stats', function () {
     $stats = DB::table('productos')
-        ->selectRaw('COUNT(*) AS count, AVG(precio) AS avg, MAX(precio) AS max, MIN(precio) AS min')
+        ->selectRaw('COUNT(*) AS total, AVG(precio) AS media_precio, MAX(precio) AS max_precio, MIN(precio) AS min_precio')
         ->first();
 
     return response()->json($stats);

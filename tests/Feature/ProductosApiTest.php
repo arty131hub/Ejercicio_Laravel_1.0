@@ -23,7 +23,7 @@ class ProductosApiTest extends TestCase
         $this->getJson('/nivel2/productos/buscar/cafe')->assertOk()->assertJsonCount(1);
         $this->getJson('/nivel2/stats')
             ->assertOk()
-            ->assertJsonStructure(['count', 'avg', 'max', 'min']);
+            ->assertJsonStructure(['total', 'media_precio', 'max_precio', 'min_precio']);
     }
 
     public function test_it_supports_inserting_updating_and_deleting_products(): void
